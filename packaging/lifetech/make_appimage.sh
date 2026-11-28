@@ -33,6 +33,9 @@ VERSION="$(git -C "${SRC_DIR}" describe --tags --always 2>/dev/null || echo dev)
 export LINUXDEPLOY_OUTPUT_VERSION="${VERSION}"
 
 DESKTOP="$(find "${APPDIR}/usr/share/applications" -name '*.desktop' | head -1)"
+# Mixxx's launcher line runs it through `sh -c "pasuspender -- mixxx || mixxx"`; inside the AppImage it must
+# name the program itself (and PulseAudio suspending isn't needed).
+sed -i -e 's|^Exec=.*|Exec=mixxx %F|' -e '/^TryExec=/d' "${DESKTOP}"
 ICON="${SRC_DIR}/res/images/icons/256x256/apps/mixxx.png"
 cp "${ICON}" "${WORK}/org.mixxx.Mixxx.png"
 
