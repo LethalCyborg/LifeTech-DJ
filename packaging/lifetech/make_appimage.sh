@@ -27,7 +27,6 @@ done
 # Qt 6 from the system packages.
 export QMAKE="$(command -v qmake6 || echo /usr/lib/qt6/bin/qmake)"
 export EXTRA_QT_MODULES="svg;sql;opengl;qml;quick;network;printsupport;concurrent"
-export EXTRA_PLATFORM_PLUGINS="libqwayland-generic.so"
 export APPIMAGE_EXTRACT_AND_RUN=1 # works in containers without FUSE
 
 VERSION="$(git -C "${SRC_DIR}" describe --tags --always 2>/dev/null || echo dev)"
