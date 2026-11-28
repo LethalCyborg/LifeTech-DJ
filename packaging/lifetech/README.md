@@ -50,3 +50,19 @@ LifeTech DJ is not made or endorsed by the Mixxx team.
 
 For testing against a local panel, set `[LifeTech] ApiUrl` in `~/.lifetech-dj/mixxx.cfg`
 (e.g. `http://localhost:3300`).
+
+## Releasing (as done for v2.5.6-lt1)
+
+1. Run the **LifeTech DJ** workflow on `main` and download both artifacts (`gh run download <id>`).
+2. Test them: the Windows `.msi` installs and starts (it was checked under Wine; check on real Windows too), and the
+   AppImage runs on a clean distro and goes live.
+3. Tag the commit that was built (`git tag -a v2.5.6-ltN <sha>`) and push the tag. The tag also starts the workflow;
+   cancel that run, since the tested files are used.
+4. Rename the files `LifeTech-DJ-<version>-Windows-x64.msi` / `LifeTech-DJ-<version>-Linux-x86_64.AppImage`, make
+   `SHA256SUMS.txt`, and `gh release create <tag> ...` with those three files.
+5. Update the website's download section (see `site/README.md` in the LifeTech Streams project).
+
+Distribution rules followed (Mixxx trademark policy https://mixxx.org/trademark/ and the GPL): distinct name, no Mixxx
+logo as branding, "based on Mixxx" only descriptively, original credits and copyright notices kept, change notices
+in modified files plus LIFETECH-CHANGES.md, LICENSE/COPYING shipped in both packages, full source public at each
+release tag, and support questions sent to LifeTech rather than the Mixxx team.
