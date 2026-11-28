@@ -1,3 +1,4 @@
+// Modified for LifeTech DJ by LifeTech, November 2026 (GPL-2.0-or-later). See LIFETECH-CHANGES.md.
 #include "dialog/dlgabout.h"
 
 #include <QDebug>
@@ -19,8 +20,10 @@ DlgAbout::DlgAbout()
     mixxx_icon->load(QString(MIXXX_ICON_PATH));
     mixxx_logo->load(QString(MIXXX_LOGO_PATH));
 
+    // LifeTech DJ is Mixxx with a LifeTech sign-in; say so (GPL, and the Mixxx name is theirs).
     version_label->setText(VersionStore::applicationName() +
-            QStringLiteral(" ") + VersionStore::version());
+            QStringLiteral(" ") + VersionStore::version() +
+            QStringLiteral(" · ") + tr("based on Mixxx"));
     git_version_label->setText(VersionStore::gitVersion());
     qt_version_label->setText(VersionStore::qtVersion());
     platform_label->setText(VersionStore::platform());
@@ -457,13 +460,17 @@ DlgAbout::DlgAbout()
                                     specialThanks.join("<br>"));
     textBrowser->setHtml(sections.join(""));
 
+    const QString linkColor =
+            Color::blendColors(palette().link().color(), palette().text().color()).name();
+    const QString link = QStringLiteral("<a style=\"color:%1;\" href=\"%2\">%3</a>");
     textWebsiteLink->setText(
-            QString("<a style=\"color:%1;\" href=\"%2\">%3</a>")
-                    .arg(Color::blendColors(palette().link().color(),
-                                 palette().text().color())
-                                    .name(),
-                            MIXXX_WEBSITE_URL,
-                            tr("Official Website")));
+            link.arg(linkColor, QStringLiteral("https://stream.lifetech.systems/"), tr("LifeTech")) +
+            QStringLiteral(" · ") +
+            link.arg(linkColor, QStringLiteral("https://github.com/LethalCyborg/LifeTech-DJ"), tr("Source code (GPL)")) +
+            QStringLiteral(" · ") +
+            link.arg(linkColor, QStringLiteral(MIXXX_WEBSITE_URL), tr("Mixxx, which this is based on")) +
+            QStringLiteral("<br>") +
+            tr("Not made or endorsed by the Mixxx team."));
     if (std::rand() % 6) {
         if (!Color::isDimColor(palette().text().color())) {
             btnDonate->setIcon(QIcon(":/images/heart_icon_light.svg"));

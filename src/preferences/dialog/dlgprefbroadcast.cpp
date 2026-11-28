@@ -1,3 +1,4 @@
+// Modified for LifeTech DJ by LifeTech, November 2026 (GPL-2.0-or-later). See LIFETECH-CHANGES.md.
 #include "preferences/dialog/dlgprefbroadcast.h"
 
 #include <QHeaderView>
@@ -614,8 +615,25 @@ void DlgPrefBroadcast::setValuesToProfile(BroadcastProfilePtr profile) {
 
 void DlgPrefBroadcast::btnRemoveConnectionClicked() {
     if (m_pSettingsModel->rowCount() < 2) {
-        QMessageBox::information(this, tr("Action failed"),
-                tr("At least one source connection is required."));
+        // LifeTech DJ: Mixxx always keeps one connection (LifeTech streams aren't listed here),
+        // so deleting the last one clears it instead: no server, no password. An empty
+        // connection isn't offered by ON AIR.
+        if (!m_pProfileListSelection) {
+            return;
+        }
+        auto response = QMessageBox::question(this,
+                tr("Confirmation required"),
+                tr("Remove the server details and password of '%1'?\n\n"
+                   "It stays in the list as an empty connection, which ON AIR ignores.")
+                        .arg(m_pProfileListSelection->getProfileName()),
+                QMessageBox::Yes,
+                QMessageBox::No);
+        if (response == QMessageBox::Yes) {
+            BroadcastProfilePtr blank(new BroadcastProfile(m_pProfileListSelection->getProfileName()));
+            blank->copyValuesTo(m_pProfileListSelection);
+            m_pProfileListSelection->setEnabled(false);
+            getValuesFromProfile(m_pProfileListSelection);
+        }
         return;
     }
 

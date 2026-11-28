@@ -1,3 +1,4 @@
+// Modified for LifeTech DJ by LifeTech, November 2026 (GPL-2.0-or-later). See LIFETECH-CHANGES.md.
 #pragma once
 
 #include <QList>
@@ -71,6 +72,7 @@ class WMainMenuBar : public QMenuBar {
     void showAbout();
     void showKeywheel(bool visible);
     void showPreferences();
+    void showLifeTech();
     void toggleDeveloperTools(bool toggle);
     void toggleFullScreen(bool toggle);
     void toggleKeyboardShortcuts(bool toggle);

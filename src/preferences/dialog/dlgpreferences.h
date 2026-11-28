@@ -1,3 +1,4 @@
+// Modified for LifeTech DJ by LifeTech, November 2026 (GPL-2.0-or-later). See LIFETECH-CHANGES.md.
 #pragma once
 
 #include <QDialog>
@@ -64,6 +65,8 @@ class DlgPreferences : public QDialog, public Ui::DlgPreferencesDlg {
   public slots:
     void changePage(QTreeWidgetItem* pCurrent, QTreeWidgetItem* pPrevious);
     void showSoundHardwarePage();
+    // LifeTech DJ: open the Live Broadcasting page (own server set-up).
+    void showLiveBroadcastingPage();
     void slotButtonPressed(QAbstractButton* pButton);
   signals:
     void closeDlg();

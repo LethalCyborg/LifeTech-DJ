@@ -1,3 +1,4 @@
+// Modified for LifeTech DJ by LifeTech, November 2026 (GPL-2.0-or-later). See LIFETECH-CHANGES.md.
 #include "preferences/dialog/dlgprefinterface.h"
 
 #include <QDir>
@@ -41,7 +42,8 @@ const QString kHideMenuBarKey = QStringLiteral("hide_menubar");
 
 // TODO move these to a common *_defs.h file, some are also used by e.g. MixxxMainWindow
 const bool kStartInFullscreenDefault = false;
-const bool kHideMenuBarDefault = true;
+// LifeTech DJ: keep the menu bar (with the LifeTech menu) visible unless the DJ hides it.
+const bool kHideMenuBarDefault = false;
 
 } // namespace
 

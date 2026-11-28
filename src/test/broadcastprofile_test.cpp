@@ -1,3 +1,4 @@
+// Modified for LifeTech DJ by LifeTech, November 2026 (GPL-2.0-or-later). See LIFETECH-CHANGES.md.
 #ifdef __BROADCAST__
 
 #include <QFile>
@@ -227,7 +228,7 @@ TEST(BroadcastProfileTest, DefaultValues) {
     // Check if some select attributes have non-empty default values
     ASSERT_FALSE(profile.getEnabled());
     ASSERT_EQ(profile.getPort(), BROADCAST_DEFAULT_PORT);
-    ASSERT_TRUE(profile.getStreamWebsite() == QString(MIXXX_WEBSITE_URL));
+    ASSERT_TRUE(profile.getStreamWebsite() == QString(LIFETECH_WEBSITE_URL));
     ASSERT_FALSE(profile.getStreamDesc().isEmpty());
     ASSERT_FALSE(profile.getStreamGenre().isEmpty());
     ASSERT_FALSE(profile.getMetadataFormat().isEmpty());

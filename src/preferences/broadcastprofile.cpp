@@ -1,3 +1,4 @@
+// Modified for LifeTech DJ by LifeTech, November 2026 (GPL-2.0-or-later). See LIFETECH-CHANGES.md.
 #include <QEventLoop>
 #include <QFile>
 #include <QFileInfo>
@@ -77,7 +78,7 @@ constexpr bool kDefaultNoDelayFirstReconnect = true;
 constexpr bool kDefaultOggDynamicupdate = false;
 constexpr double kDefaultReconnectFirstDelay = 0.0;
 constexpr double kDefaultReconnectPeriod = 5.0;
-const QString kDefaultStreamName = QStringLiteral("Mixxx");
+const QString kDefaultStreamName = QStringLiteral("LifeTech DJ");
 const QString kDefaultStreamDesc =
         QObject::tr("This stream is online for testing purposes!");
 const QString kDefaultStreamGenre = QObject::tr("Live Mix");
@@ -290,7 +291,7 @@ void BroadcastProfile::adoptDefaultValues() {
     m_streamGenre = kDefaultStreamGenre;
     m_streamName = kDefaultStreamName;
     m_streamPublic = kDefaultStreamPublic;
-    m_streamWebsite = MIXXX_WEBSITE_URL;
+    m_streamWebsite = LIFETECH_WEBSITE_URL;
     m_streamIRC.clear();
     m_streamAIM.clear();
     m_streamICQ.clear();

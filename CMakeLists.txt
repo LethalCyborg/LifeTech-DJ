@@ -1,3 +1,4 @@
+# Modified for LifeTech DJ by LifeTech, November 2026 (GPL-2.0-or-later). See LIFETECH-CHANGES.md.
 
 cmake_minimum_required(VERSION 3.21)
 
@@ -1601,7 +1602,7 @@ set_target_properties(mixxx-lib PROPERTIES AUTOMOC ON AUTOUIC ON CXX_CLANG_TIDY 
 target_include_directories(mixxx-lib PUBLIC src "${CMAKE_CURRENT_BINARY_DIR}/src")
 if(UNIX AND NOT APPLE)
   target_sources(mixxx-lib PRIVATE src/util/rlimit.cpp)
-  set(MIXXX_SETTINGS_PATH ".mixxx/")
+  set(MIXXX_SETTINGS_PATH ".lifetech-dj/") # LifeTech DJ: own settings, separate from Mixxx
 endif()
 
 if(APPLE)
@@ -1965,6 +1966,7 @@ install(
   FILES
     "${CMAKE_CURRENT_SOURCE_DIR}/LICENSE"
     "${CMAKE_CURRENT_SOURCE_DIR}/COPYING"
+    "${CMAKE_CURRENT_SOURCE_DIR}/LIFETECH-CHANGES.md"
   DESTINATION
     "${MIXXX_INSTALL_LICENSEDIR}"
 )
@@ -3726,6 +3728,10 @@ if(BROADCAST)
     src/preferences/broadcastsettings_legacy.cpp
     src/preferences/broadcastsettingsmodel.cpp
     src/encoder/encoderbroadcastsettings.cpp
+    src/lifetech/lifetechclient.cpp
+    src/lifetech/dlglifetech.cpp
+    src/lifetech/dlgchoosestreams.cpp
+    src/lifetech/dlgpreflifetech.cpp
   )
   target_compile_definitions(mixxx-lib PUBLIC __BROADCAST__)
   if (QML)
@@ -3961,15 +3967,15 @@ file(RELATIVE_PATH MIXXX_INSTALL_DOCDIR_RELATIVE_TO_DATADIR "${CMAKE_INSTALL_PRE
 configure_file("${CMAKE_CURRENT_SOURCE_DIR}/src/config.h.in" "${CMAKE_CURRENT_BINARY_DIR}/src/config.h" @ONLY)
 
 # Packaging
-set(CPACK_PACKAGE_NAME "Mixxx")
-set(CPACK_PACKAGE_VENDOR "Mixxx Project")
-set(CPACK_PACKAGE_CONTACT "RJ Skerry-Ryan <rryan@mixxx.org>")
-set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "Digital DJ Application")
+set(CPACK_PACKAGE_NAME "LifeTech DJ")
+set(CPACK_PACKAGE_VENDOR "LifeTech")
+set(CPACK_PACKAGE_CONTACT "LifeTech <support@lifetech.systems>")
+set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "DJ software for LifeTech streams (based on Mixxx)")
 set(CPACK_PACKAGE_DESCRIPTION_FILE "${CMAKE_CURRENT_SOURCE_DIR}/packaging/CPackPackageDescription.txt")
-set(CPACK_PACKAGE_INSTALL_DIRECTORY "Mixxx")
-set(CPACK_PACKAGE_EXECUTABLES "mixxx;Mixxx")
+set(CPACK_PACKAGE_INSTALL_DIRECTORY "LifeTech DJ")
+set(CPACK_PACKAGE_EXECUTABLES "mixxx;LifeTech DJ")
 set(CPACK_PACKAGE_ICON "${CMAKE_SOURCE_DIR}/res/images/mixxx_install_logo.bmp")
-set(CPACK_PACKAGE_HOMEPAGE_URL "https://www.mixxx.org/")
+set(CPACK_PACKAGE_HOMEPAGE_URL "https://stream.lifetech.systems/")
 set(CPACK_RESOURCE_FILE_LICENSE "${CMAKE_CURRENT_SOURCE_DIR}/LICENSE")
 set(CPACK_RESOURCE_FILE_README "${CMAKE_CURRENT_SOURCE_DIR}/README.md")
 set(CPACK_STRIP_FILES ON)
@@ -4054,7 +4060,7 @@ set(CPACK_DEBIAN_SOURCE_DIR ${CMAKE_SOURCE_DIR})
 set(CPACK_DEBIAN_UPLOAD_PPA_SCRIPT "${CMAKE_CURRENT_SOURCE_DIR}/packaging/CPackDebUploadPPA.cmake")
 set(CPACK_DEBIAN_INSTALL_SCRIPT "${CMAKE_CURRENT_SOURCE_DIR}/packaging/CPackDebInstall.cmake")
 
-set(CPACK_WIX_UPGRADE_GUID "921DC99C-4DCF-478D-B950-50685CB9E6BE")
+set(CPACK_WIX_UPGRADE_GUID "C9677A2B-DFFB-4F2B-80BB-853899BE1EF7") # LifeTech DJ: own GUID so it never replaces Mixxx
 set(CPACK_WIX_LICENSE_RTF "${CMAKE_CURRENT_BINARY_DIR}/packaging/wix/LICENSE.rtf")
 set(CPACK_WIX_PRODUCT_ICON "${CMAKE_SOURCE_DIR}/res/images/icons/ic_mixxx.ico")
 set(CPACK_WIX_PROPERTY_ARPHELPLINK "${CPACK_PACKAGE_HOMEPAGE_URL}")

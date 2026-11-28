@@ -1,3 +1,4 @@
+// Modified for LifeTech DJ by LifeTech, November 2026 (GPL-2.0-or-later). See LIFETECH-CHANGES.md.
 #include "preferences/dialog/dlgpreferences.h"
 
 #include <QDialog>
@@ -304,6 +305,16 @@ void DlgPreferences::changePage(QTreeWidgetItem* pCurrent, QTreeWidgetItem* pPre
 void DlgPreferences::showSoundHardwarePage() {
     switchToPage(m_soundPage.pTreeItem->text(0), m_soundPage.pDlg);
     contentsTreeWidget->setCurrentItem(m_soundPage.pTreeItem);
+}
+
+void DlgPreferences::showLiveBroadcastingPage() {
+    for (const PreferencesPage& page : std::as_const(m_allPages)) {
+        if (page.pTreeItem && page.pTreeItem->text(0) == tr("Live Broadcasting")) {
+            switchToPage(page.pTreeItem->text(0), page.pDlg);
+            contentsTreeWidget->setCurrentItem(page.pTreeItem);
+            return;
+        }
+    }
 }
 
 bool DlgPreferences::eventFilter(QObject* o, QEvent* e) {

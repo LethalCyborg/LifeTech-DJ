@@ -1,3 +1,4 @@
+// Modified for LifeTech DJ by LifeTech, November 2026 (GPL-2.0-or-later). See LIFETECH-CHANGES.md.
 #include "widget/wmainmenubar.h"
 
 #ifndef __APPLE__
@@ -505,6 +506,22 @@ void WMainMenuBar::initialize() {
     pOptionsMenu->addAction(pOptionsPreferences);
 
     addMenu(pOptionsMenu);
+
+    // LIFETECH MENU: sign in and broadcast to LifeTech streams (src/lifetech).
+    QMenu* pLifeTechMenu = new QMenu(tr("&LifeTech"), this);
+#ifndef __APPLE__
+    connectMenuToSlotShowMenuBar(pLifeTechMenu);
+#endif
+    QString lifeTechTitle = tr("&Go Live on My Streams...");
+    QString lifeTechText = tr("Sign in to LifeTech and broadcast to your streams");
+    auto* pLifeTechGoLive = new QAction(lifeTechTitle, this);
+    pLifeTechGoLive->setShortcut(QKeySequence(tr("Ctrl+Shift+L")));
+    pLifeTechGoLive->setShortcutContext(Qt::ApplicationShortcut);
+    pLifeTechGoLive->setStatusTip(lifeTechText);
+    pLifeTechGoLive->setWhatsThis(buildWhatsThis(lifeTechTitle, lifeTechText));
+    connect(pLifeTechGoLive, &QAction::triggered, this, &WMainMenuBar::showLifeTech);
+    pLifeTechMenu->addAction(pLifeTechGoLive);
+    addMenu(pLifeTechMenu);
 
     // DEVELOPER MENU
     if (CmdlineArgs::Instance().getDeveloper()) {

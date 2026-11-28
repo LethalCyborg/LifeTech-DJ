@@ -1,3 +1,4 @@
+// Modified for LifeTech DJ by LifeTech, November 2026 (GPL-2.0-or-later). See LIFETECH-CHANGES.md.
 #pragma once
 #include "version.h"
 
@@ -14,7 +15,9 @@
 
 #define MIXXX_WEBSITE_URL       "https://www.mixxx.org"
 #define MIXXX_WEBSITE_SHORT_URL "www.mixxx.org"
-#define MIXXX_SUPPORT_URL       "https://www.mixxx.org/support/"
+// LifeTech DJ: support for this build is LifeTech's, not the Mixxx team's.
+#define MIXXX_SUPPORT_URL       "https://stream.lifetech.systems/#contact"
+#define LIFETECH_WEBSITE_URL    "https://stream.lifetech.systems"
 #define MIXXX_TRANSLATION_URL "https://explore.transifex.com/mixxx-dj-software/"
 #define MIXXX_DONATE_URL "https://mixxx.org/donate"
 

@@ -1,3 +1,4 @@
+// Modified for LifeTech DJ by LifeTech, November 2026 (GPL-2.0-or-later). See LIFETECH-CHANGES.md.
 #pragma once
 
 #include <QMainWindow>
@@ -32,6 +33,11 @@ class LibraryExporter;
 
 } // namespace mixxx
 
+namespace lifetech {
+class Client;
+class DlgLifeTech;
+} // namespace lifetech
+
 /// This Class is the base class for Mixxx.
 /// It sets up the main window providing a menubar.
 /// For the main view, an instance of class MixxxView is
@@ -63,6 +69,10 @@ class MixxxMainWindow : public QMainWindow {
     void slotOptionsPreferences();
     /// show the about dialog
     void slotHelpAbout();
+    /// LifeTech: sign in and go live on the account's streams
+    void slotShowLifeTech();
+    /// Preferences → Live Broadcasting (the DJ's own server)
+    void slotShowOwnServerSettings();
     // show keywheel
     void slotShowKeywheel(bool toggle);
     /// toggle full screen mode
@@ -139,6 +149,9 @@ class MixxxMainWindow : public QMainWindow {
     VisualsManager* m_pVisualsManager;
 
     parented_ptr<WMainMenuBar> m_pMenuBar;
+    lifetech::Client* m_pLifeTechClient = nullptr;
+    lifetech::DlgLifeTech* m_pDlgLifeTech = nullptr;
+    lifetech::Client* lifeTechClient();
 #ifdef __LINUX__
     const bool m_supportsGlobalMenuBar;
 #endif

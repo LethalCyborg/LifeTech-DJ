@@ -1,3 +1,4 @@
+// Modified for LifeTech DJ by LifeTech, November 2026 (GPL-2.0-or-later). See LIFETECH-CHANGES.md.
 #include "preferences/broadcastsettingsmodel.h"
 
 #include <preferences/broadcastsettings.h>
@@ -26,6 +27,9 @@ void BroadcastSettingsModel::resetFromSettings(BroadcastSettingsPointer pSetting
 
     const QList<BroadcastProfilePtr> profiles = pSettings->profiles();
     for (BroadcastProfilePtr profile : profiles) {
+        if (BroadcastSettings::isManagedByLifeTech(profile->getProfileName())) {
+            continue; // managed in Preferences → LifeTech
+        }
         BroadcastProfilePtr copy = profile->valuesCopy();
         copy->setConnectionStatus(profile->connectionStatus());
         connect(profile.data(),

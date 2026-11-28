@@ -1,4 +1,7 @@
+// Modified for LifeTech DJ by LifeTech, November 2026 (GPL-2.0-or-later). See LIFETECH-CHANGES.md.
 #include "database/mixxxdb.h"
+
+#include "defs_urls.h"
 
 #include <QDir>
 
@@ -79,7 +82,7 @@ bool MixxxDb::initDatabaseSchema(
             tr("Unable to upgrade your database schema to version %1")
             .arg(QString::number(schemaVersion));
     QString helpContact = tr("For help with database issues consult:") + "\n" +
-            "https://www.mixxx.org/support";
+            MIXXX_SUPPORT_URL;
 
     switch (SchemaManager(database).upgradeToSchemaVersion(schemaVersion, schemaFile)) {
     case SchemaManager::Result::CurrentVersion:

@@ -1,3 +1,4 @@
+// Modified for LifeTech DJ by LifeTech, November 2026 (GPL-2.0-or-later). See LIFETECH-CHANGES.md.
 #include "musicbrainz/web/musicbrainzrecordingstask.h"
 
 #include <QXmlStreamReader>
@@ -34,7 +35,7 @@ QString userAgentRawHeaderValue() {
             VersionStore::version() +
             QStringLiteral(" ( ") +
             // QStringLiteral(MIXXX_WEBSITE_URL) fails to compile on Fedora 36 with GCC 12.0.x
-            MIXXX_WEBSITE_URL +
+            LIFETECH_WEBSITE_URL +
             QStringLiteral(" )");
 }
 

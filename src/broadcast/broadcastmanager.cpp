@@ -1,3 +1,4 @@
+// Modified for LifeTech DJ by LifeTech, November 2026 (GPL-2.0-or-later). See LIFETECH-CHANGES.md.
 #include "broadcast/broadcastmanager.h"
 
 #include <shoutidjc/shout.h>
@@ -77,6 +78,12 @@ void BroadcastManager::setEnabled(bool value) {
     slotControlEnabled(value);
 }
 
+void BroadcastManager::startWithoutAsking() {
+    m_skipChooser = true;
+    setEnabled(true);
+    m_skipChooser = false;
+}
+
 bool BroadcastManager::isEnabled() {
     return m_pBroadcastEnabled->toBool();
 }
@@ -90,6 +97,19 @@ void BroadcastManager::slotControlEnabled(double v) {
     }
 
     if (v > 0.0) {
+        if (m_choosing) {
+            return; // the chooser is already open
+        }
+        if (m_chooser && !m_skipChooser) {
+            m_choosing = true;
+            const bool chosen = m_chooser();
+            m_choosing = false;
+            if (!chosen) {
+                m_pBroadcastEnabled->set(false);
+                emit broadcastEnabled(false);
+                return;
+            }
+        }
         bool atLeastOneEnabled = false;
         QList<BroadcastProfilePtr> profiles = m_pBroadcastSettings->profiles();
         for (const BroadcastProfilePtr& profile : std::as_const(profiles)) {

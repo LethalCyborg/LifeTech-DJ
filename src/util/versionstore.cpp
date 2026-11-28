@@ -1,3 +1,4 @@
+// Modified for LifeTech DJ by LifeTech, November 2026 (GPL-2.0-or-later). See LIFETECH-CHANGES.md.
 #include "util/versionstore.h"
 
 #include <QCoreApplication>
@@ -31,7 +32,9 @@ namespace {
 const QVersionNumber kMixxxVersionNumber = QVersionNumber(
         MIXXX_VERSION_MAJOR, MIXXX_VERSION_MINOR, MIXXX_VERSION_PATCH);
 const QString kMixxxVersionSuffix = QString(MIXXX_VERSION_SUFFIX);
-const QString kMixxx = QStringLiteral("Mixxx");
+// LifeTech DJ: our build of Mixxx. The name also picks the settings folder on Windows
+// (%LOCALAPPDATA%\\LifeTech DJ), so it never touches a normal Mixxx install.
+const QString kMixxx = QStringLiteral("LifeTech DJ");
 const QString kBuildFlags = QString(MIXXX_BUILD_FLAGS);
 
 } // namespace

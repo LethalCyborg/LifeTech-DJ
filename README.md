@@ -1,3 +1,19 @@
+# LifeTech DJ
+
+**LifeTech DJ** is a free DJ application for [LifeTech Streams](https://stream.lifetech.systems) customers, based on
+[Mixxx](https://mixxx.org) 2.5.6. DJs sign in with their avatar name and LifeTech panel password, press ON AIR, pick their
+stream and they are live; no server details to type in. It also works without a LifeTech account, like Mixxx.
+
+- Downloads (Windows installer, Linux AppImage): https://stream.lifetech.systems/#dj-app
+- What is changed from Mixxx: [LIFETECH-CHANGES.md](LIFETECH-CHANGES.md)
+- License: GNU GPL version 2 or later, like Mixxx (see [LICENSE](LICENSE)). Not made or endorsed by the Mixxx team;
+  "Mixxx" is a trademark of the Mixxx project.
+- Help with LifeTech DJ: https://stream.lifetech.systems/#contact (please don't ask the Mixxx team about this build).
+
+The original Mixxx README follows.
+
+---
+
 # Mixxx
 
 [![GitHub latest tag](https://img.shields.io/github/tag/mixxxdj/mixxx.svg)](https://mixxx.org/download)

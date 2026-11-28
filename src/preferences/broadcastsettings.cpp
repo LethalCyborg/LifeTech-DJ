@@ -1,3 +1,4 @@
+// Modified for LifeTech DJ by LifeTech, November 2026 (GPL-2.0-or-later). See LIFETECH-CHANGES.md.
 #include "preferences/broadcastsettings.h"
 
 #include <QDir>
@@ -185,6 +186,25 @@ void BroadcastSettings::onConnectionStatusChanged(int newStatus) {
     Q_UNUSED(newStatus);
 }
 
+bool BroadcastSettings::addAndSaveProfile(BroadcastProfilePtr profile) {
+    if (!profile || m_profiles.contains(profile->getProfileName()) || !addProfile(profile)) {
+        return false;
+    }
+    saveProfile(&*profile);
+    emit profilesChanged();
+    return true;
+}
+
+void BroadcastSettings::removeProfile(const QString& profileName) {
+    BroadcastProfilePtr profile = m_profiles.take(profileName);
+    if (!profile) {
+        return;
+    }
+    deleteFileForProfile(*profile);
+    emit profileRemoved(profile);
+    emit profilesChanged();
+}
+
 BroadcastProfilePtr BroadcastSettings::profileAt(int index) {
     auto it = std::next(m_profiles.begin(), index);
     return it != m_profiles.end() ? it.value() : nullptr;
@@ -203,7 +223,7 @@ void BroadcastSettings::applyModel(BroadcastSettingsModel* pModel) {
     // Step 1: find profiles to delete from the settings
     for (auto profileIter = m_profiles.constBegin(); profileIter != m_profiles.constEnd();) {
         QString profileName = (*profileIter)->getProfileName();
-        if (!pModel->getProfileByName(profileName)) {
+        if (!isManagedByLifeTech(profileName) && !pModel->getProfileByName(profileName)) {
             // If profile exists in settings but not in the model,
             // remove the profile from the settings
             const auto removedProfile = *profileIter;
@@ -219,6 +239,9 @@ void BroadcastSettings::applyModel(BroadcastSettingsModel* pModel) {
     // Step 2: add new profiles
     const QList<BroadcastProfilePtr> existingProfiles = pModel->profiles();
     for (auto profileCopy : existingProfiles) {
+        if (isManagedByLifeTech(profileCopy->getProfileName())) {
+            continue;
+        }
         // Check if profile already exists in settings
         BroadcastProfilePtr existingProfile =
                 m_profiles.value(profileCopy->getProfileName());
@@ -234,6 +257,9 @@ void BroadcastSettings::applyModel(BroadcastSettingsModel* pModel) {
     // Step 3: update existing profiles
     const QList<BroadcastProfilePtr> allProfiles = pModel->profiles();
     for (BroadcastProfilePtr profileCopy : allProfiles) {
+        if (isManagedByLifeTech(profileCopy->getProfileName())) {
+            continue;
+        }
         BroadcastProfilePtr actualProfile =
                 m_profiles.value(profileCopy->getProfileName());
         if (actualProfile) {

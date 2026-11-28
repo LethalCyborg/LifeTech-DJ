@@ -1,7 +1,17 @@
+// Modified for LifeTech DJ by LifeTech, November 2026 (GPL-2.0-or-later). See LIFETECH-CHANGES.md.
 #include "mixxxmainwindow.h"
+
+#ifdef __BROADCAST__
+#include "lifetech/dlgchoosestreams.h"
+#include "lifetech/dlglifetech.h"
+#include "lifetech/dlgpreflifetech.h"
+#include "lifetech/lifetechclient.h"
+#include "preferences/settingsmanager.h"
+#endif
 
 #include <QCheckBox>
 #include <QCloseEvent>
+#include <QTimer>
 #include <QDebug>
 #include <QFileDialog>
 #include <QOpenGLContext>
@@ -302,6 +312,25 @@ void MixxxMainWindow::initialize() {
             m_pCoreServices->getLibrary());
     m_pPrefDlg->setWindowIcon(QIcon(MIXXX_ICON_PATH));
     m_pPrefDlg->setHidden(true);
+#ifdef __BROADCAST__
+    {
+        // Preferences → LifeTech (account, streams, refresh, sign out), listed first.
+        auto* pLifeTechPage = new lifetech::DlgPrefLifeTech(m_pPrefDlg, lifeTechClient());
+        auto* pItem = new QTreeWidgetItem(QTreeWidgetItem::Type);
+        m_pPrefDlg->contentsTreeWidget->insertTopLevelItem(0, pItem);
+        m_pPrefDlg->addPageWidget(DlgPreferences::PreferencesPage(pLifeTechPage, pItem),
+                tr("LifeTech"),
+                "ic_preferences_broadcast.svg");
+        connect(pLifeTechPage,
+                &lifetech::DlgPrefLifeTech::signInRequested,
+                this,
+                &MixxxMainWindow::slotShowLifeTech);
+        connect(pLifeTechPage,
+                &lifetech::DlgPrefLifeTech::ownServerRequested,
+                this,
+                &MixxxMainWindow::slotShowOwnServerSettings);
+    }
+#endif
     connect(m_pPrefDlg,
             &DlgPreferences::tooltipModeChanged,
             this,
@@ -435,6 +464,20 @@ void MixxxMainWindow::initialize() {
         qDebug("Enabling Auto DJ from CLI flag.");
         ControlObject::set(ConfigKey("[AutoDJ]", "enabled"), 1.0);
     }
+
+#ifdef __BROADCAST__
+    // LifeTech: on the very first start, offer the sign-in once. It's optional: closing it
+    // ("Not now") leaves a plain Mixxx; it's in the LifeTech menu and Preferences later.
+    {
+        UserSettingsPointer pConfig = m_pCoreServices->getSettings();
+        const ConfigKey welcomedKey("[LifeTech]", "Welcomed");
+        if (pConfig->getValueString(ConfigKey("[LifeTech]", "Token")).isEmpty() &&
+                !pConfig->getValue(welcomedKey, false)) {
+            pConfig->setValue(welcomedKey, true);
+            QTimer::singleShot(1500, this, &MixxxMainWindow::slotShowLifeTech);
+        }
+    }
+#endif
 }
 
 MixxxMainWindow::~MixxxMainWindow() {
@@ -559,22 +602,23 @@ void MixxxMainWindow::initializeWindow() {
 
 #ifndef __APPLE__
 void MixxxMainWindow::alwaysHideMenuBarDlg() {
-    // Don't show the dialog if the user unchecked "Ask me again"
+    // Don't show the dialog if the user unchecked "Ask me again".
+    // LifeTech DJ: don't ask at all by default, the menu bar (with the LifeTech menu) stays visible.
     if (!m_pCoreServices->getSettings()->getValue<bool>(
-                kMenuBarHintConfigKey, true)) {
+                kMenuBarHintConfigKey, false)) {
         return;
     }
-    QString title = tr("Allow Mixxx to hide the menu bar?");
+    QString title = tr("Allow LifeTech DJ to hide the menu bar?");
     //: Always show the menu bar?
     QString hideBtnLabel = tr("Hide");
     QString showBtnLabel = tr("Always show");
     //: Keep formatting tags <b> (bold text) and <br> (linebreak).
     //: %1 is the placeholder for the 'Always show' button label
     QString desc = tr(
-            "The Mixxx menu bar is hidden and can be toggled with a single press "
+            "The LifeTech DJ menu bar is hidden and can be toggled with a single press "
             "of the <b>Alt</b> key.<br><br>"
             "Click <b>%1</b> to agree.<br><br>"
-            "Click <b>%2</b> to disable that, for example if you don't use Mixxx "
+            "Click <b>%2</b> to disable that, for example if you don't use LifeTech DJ "
             "with a keyboard.<br><br>"
             "You can change this setting any time in Preferences -> Interface."
             "<br>") // line break for some extra margin to the checkbox
@@ -853,6 +897,11 @@ void MixxxMainWindow::connectMenuBar() {
 
     // Help
     connect(m_pMenuBar,
+            &WMainMenuBar::showLifeTech,
+            this,
+            &MixxxMainWindow::slotShowLifeTech,
+            Qt::UniqueConnection);
+    connect(m_pMenuBar,
             &WMainMenuBar::showAbout,
             this,
             &MixxxMainWindow::slotHelpAbout,
@@ -898,6 +947,23 @@ void MixxxMainWindow::connectMenuBar() {
                 &BroadcastManager::setEnabled,
                 Qt::UniqueConnection);
         m_pMenuBar->onBroadcastingStateChange(m_pCoreServices->getBroadcastManager()->isEnabled());
+        // LifeTech DJ: ON AIR asks which stream(s) to go live on.
+        m_pCoreServices->getBroadcastManager()->setConnectionChooser([this]() {
+            // Pick up DJ passwords changed in the panel or in MediaCP before connecting.
+            lifeTechClient()->refreshAndWait(8000);
+            if (!lifeTechClient()->askOnAir()) {
+                return true;
+            }
+            return lifetech::chooseStreams(this,
+                    m_pCoreServices->getSettings(),
+                    m_pCoreServices->getSettingsManager()->broadcastSettings(),
+                    // Opened once ON AIR has been switched back off, so the
+                    // Live Broadcasting page isn't locked as "broadcasting".
+                    [this]() { QTimer::singleShot(0, this, &MixxxMainWindow::slotShowLifeTech); },
+                    [this]() {
+                        QTimer::singleShot(0, this, &MixxxMainWindow::slotShowOwnServerSettings);
+                    });
+        });
     }
 #endif
 
@@ -1190,6 +1256,37 @@ void MixxxMainWindow::slotNoAuxiliaryInputConfigured() {
         m_pPrefDlg->show();
         m_pPrefDlg->showSoundHardwarePage();
     }
+}
+
+lifetech::Client* MixxxMainWindow::lifeTechClient() {
+    if (!m_pLifeTechClient) {
+        m_pLifeTechClient = new lifetech::Client(m_pCoreServices->getSettings(),
+                m_pCoreServices->getSettingsManager()->broadcastSettings(),
+                this);
+    }
+    return m_pLifeTechClient;
+}
+
+void MixxxMainWindow::slotShowOwnServerSettings() {
+    slotOptionsPreferences();
+    m_pPrefDlg->showLiveBroadcastingPage();
+}
+
+void MixxxMainWindow::slotShowLifeTech() {
+#ifdef __BROADCAST__
+    if (!m_pDlgLifeTech) {
+        m_pDlgLifeTech = new lifetech::DlgLifeTech(this,
+                lifeTechClient(),
+                m_pCoreServices->getBroadcastManager());
+        connect(m_pDlgLifeTech,
+                &lifetech::DlgLifeTech::ownServerRequested,
+                this,
+                &MixxxMainWindow::slotShowOwnServerSettings);
+    }
+    m_pDlgLifeTech->show();
+    m_pDlgLifeTech->raise();
+    m_pDlgLifeTech->activateWindow();
+#endif
 }
 
 void MixxxMainWindow::slotHelpAbout() {

@@ -1,6 +1,8 @@
+// Modified for LifeTech DJ by LifeTech, November 2026 (GPL-2.0-or-later). See LIFETECH-CHANGES.md.
 #pragma once
 
 #include <QObject>
+#include <functional>
 
 #include "engine/sidechain/shoutconnection.h"
 #include "preferences/broadcastsettings.h"
@@ -30,6 +32,15 @@ class BroadcastManager : public QObject {
     // indicates whether the connection is enabled, not whether it is connected.
     bool isEnabled();
 
+    // LifeTech DJ: asked each time broadcasting is switched on (ON AIR button,
+    // Options menu, controllers) so the DJ picks which connection(s) to use.
+    // It enables/disables the profiles and returns false if the DJ cancelled.
+    void setConnectionChooser(std::function<bool()> chooser) {
+        m_chooser = std::move(chooser);
+    }
+    // Switch on with the connections as they are (the choice was already made).
+    void startWithoutAsking();
+
   public slots:
     // Set whether or not the Broadcast connection is enabled.
     void setEnabled(bool enabled);
@@ -55,4 +66,7 @@ class BroadcastManager : public QObject {
 
     ControlPushButton* m_pBroadcastEnabled;
     ControlObject* m_pStatusCO;
+    std::function<bool()> m_chooser;
+    bool m_skipChooser = false;
+    bool m_choosing = false;
 };
