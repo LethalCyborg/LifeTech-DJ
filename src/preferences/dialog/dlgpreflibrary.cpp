@@ -1,3 +1,4 @@
+// Modified for LifeTech DJ by LifeTech, November 2026 (GPL-2.0-or-later). See LIFETECH-CHANGES.md.
 #include "preferences/dialog/dlgpreflibrary.h"
 
 #include <QApplication>
@@ -416,12 +417,12 @@ void DlgPrefLibrary::slotRemoveDir() {
     removeMsgBox.setWindowTitle(tr("Confirm Directory Removal"));
 
     removeMsgBox.setText(tr(
-        "Mixxx will no longer watch this directory for new tracks. "
+        "LifeTech DJ will no longer watch this directory for new tracks. "
         "What would you like to do with the tracks from this directory and "
         "subdirectories?"
         "<ul>"
         "<li>Hide all tracks from this directory and subdirectories.</li>"
-        "<li>Delete all metadata for these tracks from Mixxx permanently.</li>"
+        "<li>Delete all metadata for these tracks from LifeTech DJ permanently.</li>"
         "<li>Leave the tracks unchanged in your library.</li>"
         "</ul>"
         "Hiding tracks saves their metadata in case you re-add them in the "
@@ -429,7 +430,7 @@ void DlgPrefLibrary::slotRemoveDir() {
     removeMsgBox.setInformativeText(tr(
         "Metadata means all track details (artist, title, playcount, etc.) as "
         "well as beatgrids, hotcues, and loops. This choice only affects the "
-        "Mixxx library. No files on disk will be changed or deleted."));
+        "LifeTech DJ library. No files on disk will be changed or deleted."));
 
     QPushButton* cancelButton =
             removeMsgBox.addButton(QMessageBox::Cancel);

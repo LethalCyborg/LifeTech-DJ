@@ -1,3 +1,4 @@
+// Modified for LifeTech DJ by LifeTech, November 2026 (GPL-2.0-or-later). See LIFETECH-CHANGES.md.
 #include "library/browse/browsetablemodel.h"
 
 #include <QMessageBox>
@@ -224,7 +225,7 @@ TrackPointer BrowseTableModel::getTrackByRef(const TrackRef& trackRef) const {
         QMessageBox::critical(nullptr,
                 tr("Mixxx Library"),
                 tr("Could not load the following file because it is in use by "
-                   "Mixxx or another application.") +
+                   "LifeTech DJ or another application.") +
                         "\n" + trackRef.getLocation());
         return TrackPointer();
     }

@@ -1,3 +1,4 @@
+// Modified for LifeTech DJ by LifeTech, November 2026 (GPL-2.0-or-later). See LIFETECH-CHANGES.md.
 #include "effects/presets/effectchainpresetmanager.h"
 
 #include <QDir>
@@ -111,7 +112,7 @@ bool EffectChainPresetManager::importPreset() {
     QStringList fileNames = QFileDialog::getOpenFileNames(nullptr,
             tr("Import effect chain preset"),
             QDir::homePath(),
-            tr("Mixxx Effect Chain Presets") + QStringLiteral(" (*") +
+            tr("LifeTech DJ Effect Chain Presets") + QStringLiteral(" (*") +
                     kXmlFileExtension + QStringLiteral(")"));
 
     bool presetsImported = false;
@@ -213,7 +214,7 @@ void EffectChainPresetManager::exportPreset(const QString& chainPresetName) {
             nullptr,
             tr("Export effect chain preset"),
             QString(),
-            tr("Mixxx Effect Chain Presets") + QStringLiteral(" (*") +
+            tr("LifeTech DJ Effect Chain Presets") + QStringLiteral(" (*") +
                     kXmlFileExtension + QStringLiteral(")"));
     saveFileDialog.setDefaultSuffix(kXmlFileExtension);
     saveFileDialog.setAcceptMode(QFileDialog::AcceptSave);

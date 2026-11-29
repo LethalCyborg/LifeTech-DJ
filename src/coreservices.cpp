@@ -1,3 +1,4 @@
+// Modified for LifeTech DJ by LifeTech, November 2026 (GPL-2.0-or-later). See LIFETECH-CHANGES.md.
 #include "coreservices.h"
 
 #include <QApplication>
@@ -748,7 +749,7 @@ bool CoreServices::initializeDatabase() {
         QMessageBox::critical(nullptr,
                 tr("Cannot open database"),
                 tr("Unable to establish a database connection.\n"
-                   "Mixxx requires QT with SQLite support. Please read "
+                   "LifeTech DJ requires QT with SQLite support. Please read "
                    "the Qt SQL driver documentation for information on how "
                    "to build it.\n\n"
                    "Click OK to exit."),

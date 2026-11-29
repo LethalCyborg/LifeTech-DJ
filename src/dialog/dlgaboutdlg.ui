@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Modified for LifeTech DJ by LifeTech, November 2026 (GPL-2.0-or-later). See LIFETECH-CHANGES.md. -->
 <ui version="4.0">
  <class>DlgAboutDlg</class>
  <widget class="QDialog" name="DlgAboutDlg">
@@ -23,7 +24,7 @@
    </size>
   </property>
   <property name="windowTitle">
-   <string>About Mixxx</string>
+   <string>About LifeTech DJ</string>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
    <item>

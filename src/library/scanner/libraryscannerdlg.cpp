@@ -1,3 +1,4 @@
+// Modified for LifeTech DJ by LifeTech, November 2026 (GPL-2.0-or-later). See LIFETECH-CHANGES.md.
 #include "library/scanner/libraryscannerdlg.h"
 
 #include <QLabel>
@@ -16,7 +17,7 @@ LibraryScannerDlg::LibraryScannerDlg(QWidget* parent, Qt::WindowFlags f)
     QVBoxLayout* pLayout = new QVBoxLayout(this);
 
     setWindowTitle(tr("Library Scanner"));
-    QLabel* pLabel = new QLabel(tr("It's taking Mixxx a minute to scan your music library, please wait..."),this);
+    QLabel* pLabel = new QLabel(tr("It's taking LifeTech DJ a minute to scan your music library, please wait..."),this);
     pLayout->addWidget(pLabel);
 
     QPushButton* pCancel = new QPushButton(tr("Cancel"), this);

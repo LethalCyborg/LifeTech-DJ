@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Modified for LifeTech DJ by LifeTech, November 2026 (GPL-2.0-or-later). See LIFETECH-CHANGES.md. -->
 <ui version="4.0">
  <class>DlgPrefKeyDlg</class>
  <widget class="QWidget" name="DlgPrefKeyDlg">
@@ -18,7 +19,7 @@
    <item>
     <widget class="QCheckBox" name="banalyzerenabled">
      <property name="toolTip">
-      <string>When key detection is enabled, Mixxx detects the musical key of your tracks
+      <string>When key detection is enabled, LifeTech DJ detects the musical key of your tracks
 and allows you to pitch adjust them for harmonic mixing.</string>
      </property>
      <property name="text">

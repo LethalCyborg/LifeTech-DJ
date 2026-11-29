@@ -1,3 +1,4 @@
+// Modified for LifeTech DJ by LifeTech, November 2026 (GPL-2.0-or-later). See LIFETECH-CHANGES.md.
 #include "controllers/dlgcontrollerlearning.h"
 
 #include <QCompleter>
@@ -29,8 +30,8 @@ DlgControllerLearning::DlgControllerLearning(QWidget* parent,
     labelDescription->setWordWrap(true);
     labelMappedTo->setText("");
 
-    QString helpTitle(tr("Click anywhere in Mixxx or choose a control to learn"));
-    QString helpBody(tr("You can click on any button, slider, or knob in Mixxx "
+    QString helpTitle(tr("Click anywhere in LifeTech DJ or choose a control to learn"));
+    QString helpBody(tr("You can click on any button, slider, or knob in LifeTech DJ "
                         "to teach it that control.  You can also type in the "
                         "box to search for a control by name, or click the "
                         "Choose Control button to select from a list."));
@@ -43,7 +44,7 @@ DlgControllerLearning::DlgControllerLearning(QWidget* parent,
 
     QString nextTitle(tr("Now test it out!"));
     QString nextInstructionBody(tr(
-            "If you manipulate the control, you should see the Mixxx user interface "
+            "If you manipulate the control, you should see the LifeTech DJ user interface "
             "respond the way you expect."));
     QString nextTroubleshootTitle(tr("Not quite right?"));
     QString nextTroubleshootBody(tr(
@@ -497,10 +498,10 @@ void DlgControllerLearning::controlPicked(const ConfigKey& control) {
         QMessageBox msg(QMessageBox::Warning,
                 VersionStore::applicationName(),
                 tr("The selected control does not exist.<br>"
-                   "This likely a bug. Please report it on the Mixxx bug "
+                   "This likely a bug. Please report it on the LifeTech DJ bug "
                    "tracker.<br>"
-                   "<a href='https://github.com/mixxxdj/mixxx/issues'>"
-                   "https://github.com/mixxxdj/mixxx/issues</a>"
+                   "<a href='https://github.com/LethalCyborg/LifeTech-DJ/issues'>"
+                   "https://github.com/LethalCyborg/LifeTech-DJ/issues</a>"
                    "<br><br>"
                    "You tried to learn: %1,%2")
                         .arg(control.group, control.item));
@@ -522,7 +523,7 @@ void DlgControllerLearning::controlClicked(const ConfigKey& controlKey) {
         QMessageBox::warning(
                 this,
                 VersionStore::applicationName(),
-                tr("The control you clicked in Mixxx is not learnable.\n"
+                tr("The control you clicked in LifeTech DJ is not learnable.\n"
                    "This could be because you are either using an old skin"
                    " and this control is no longer supported, "
                    "or you clicked a control that provides visual feedback"

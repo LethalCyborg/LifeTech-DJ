@@ -1,3 +1,4 @@
+// Modified for LifeTech DJ by LifeTech, November 2026 (GPL-2.0-or-later). See LIFETECH-CHANGES.md.
 #include "skin/legacy/tooltips.h"
 
 #include "moc_tooltips.cpp"
@@ -737,7 +738,7 @@ void Tooltips::addStandardTooltips() {
              << tr("Red for when needle skip has been detected.");
     QStringList vcEnabled;
     vcEnabled << tr("Enable Vinyl Control")
-              << tr("When disabled, the track is controlled by Mixxx playback "
+              << tr("When disabled, the track is controlled by LifeTech DJ playback "
                     "controls.")
               << tr("When enabled, the track responds to external vinyl "
                     "control.");

@@ -1,3 +1,4 @@
+// Modified for LifeTech DJ by LifeTech, November 2026 (GPL-2.0-or-later). See LIFETECH-CHANGES.md.
 #include "preferences/dialog/dlgprefsound.h"
 
 #include <QMessageBox>
@@ -279,7 +280,7 @@ DlgPrefSound::DlgPrefSound(QWidget* pParent,
 
     hardwareGuide->setText(
             tr("The %1 lists sound cards and controllers you may want to "
-               "consider for using Mixxx.")
+               "consider for using LifeTech DJ.")
                     .arg(coloredLinkString(
                             m_pLinkColor,
                             tr("Mixxx DJ Hardware Guide"),

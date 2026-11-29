@@ -396,7 +396,7 @@ void DlgPrefInterface::notifyRebootNecessary() {
     // make the fact that you have to restart mixxx more obvious
     QMessageBox::information(this,
             tr("Information"),
-            tr("Mixxx must be restarted before the new locale, scaling or multi-sampling "
+            tr("LifeTech DJ must be restarted before the new locale, scaling or multi-sampling "
                "settings will take effect."));
 }
 

@@ -698,7 +698,7 @@ QDialog::DialogCode MixxxMainWindow::soundDeviceBusyDlg(bool* retryClicked) {
     QString title(tr("Sound Device Busy"));
     QString text(
             "<html> <p>" %
-                    tr("Mixxx was unable to open all the configured sound devices.") +
+                    tr("LifeTech DJ was unable to open all the configured sound devices.") +
             "</p> <p>" %
                     m_pCoreServices->getSoundManager()->getErrorDeviceName() %
                     " is used by another application or not plugged in."
@@ -708,13 +708,13 @@ QDialog::DialogCode MixxxMainWindow::soundDeviceBusyDlg(bool* retryClicked) {
                        "or reconnecting a sound device") %
                     "</li>"
                     "<li>" %
-                    tr("<b>Reconfigure</b> Mixxx's sound device settings.") %
+                    tr("<b>Reconfigure</b> LifeTech DJ's sound device settings.") %
                     "</li>"
                     "<li>" %
                     tr("Get <b>Help</b> from the Mixxx Wiki.") %
                     "</li>"
                     "<li>" %
-                    tr("<b>Exit</b> Mixxx.") %
+                    tr("<b>Exit</b> LifeTech DJ.") %
                     "</li>"
                     "</ul></html>");
     return soundDeviceErrorDlg(title, text, retryClicked);
@@ -724,7 +724,7 @@ QDialog::DialogCode MixxxMainWindow::soundDeviceErrorMsgDlg(
         SoundDeviceStatus status, bool* retryClicked) {
     QString title(tr("Sound Device Error"));
     QString text("<html> <p>" %
-                    tr("Mixxx was unable to open all the configured sound "
+                    tr("LifeTech DJ was unable to open all the configured sound "
                        "devices.") +
             "</p> <p>" %
                     m_pCoreServices->getSoundManager()
@@ -735,13 +735,13 @@ QDialog::DialogCode MixxxMainWindow::soundDeviceErrorMsgDlg(
                     tr("<b>Retry</b> after fixing an issue") %
                     "</li>"
                     "<li>" %
-                    tr("<b>Reconfigure</b> Mixxx's sound device settings.") %
+                    tr("<b>Reconfigure</b> LifeTech DJ's sound device settings.") %
                     "</li>"
                     "<li>" %
                     tr("Get <b>Help</b> from the Mixxx Wiki.") %
                     "</li>"
                     "<li>" %
-                    tr("<b>Exit</b> Mixxx.") %
+                    tr("<b>Exit</b> LifeTech DJ.") %
                     "</li>"
                     "</ul></html>");
     return soundDeviceErrorDlg(title, text, retryClicked);
@@ -752,17 +752,17 @@ QDialog::DialogCode MixxxMainWindow::noOutputDlg(bool* continueClicked) {
     msgBox.setIcon(QMessageBox::Warning);
     msgBox.setWindowTitle(tr("No Output Devices"));
     msgBox.setText(
-            "<html>" + tr("Mixxx was configured without any output sound devices. "
+            "<html>" + tr("LifeTech DJ was configured without any output sound devices. "
             "Audio processing will be disabled without a configured output device.") +
             "<ul>"
                 "<li>" +
                     tr("<b>Continue</b> without any outputs.") +
                 "</li>"
                 "<li>" +
-                    tr("<b>Reconfigure</b> Mixxx's sound device settings.") +
+                    tr("<b>Reconfigure</b> LifeTech DJ's sound device settings.") +
                 "</li>"
                 "<li>" +
-                    tr("<b>Exit</b> Mixxx.") +
+                    tr("<b>Exit</b> LifeTech DJ.") +
                 "</li>"
             "</ul></html>"
     );
@@ -1533,7 +1533,7 @@ void MixxxMainWindow::checkDirectRendering() {
                    "<b>slow and may tax your CPU heavily</b>. Either update "
                    "your<br>"
                    "configuration to enable direct rendering, or disable<br>"
-                   "the waveform displays in the Mixxx preferences by "
+                   "the waveform displays in the LifeTech DJ preferences by "
                    "selecting<br>"
                    "\"Empty\" as the waveform display in the 'Interface' "
                    "section."));
@@ -1564,7 +1564,7 @@ bool MixxxMainWindow::confirmExit() {
     if (playing) {
         QMessageBox::StandardButton btn = QMessageBox::question(this,
             tr("Confirm Exit"),
-            tr("A deck is currently playing. Exit Mixxx?"),
+            tr("A deck is currently playing. Exit LifeTech DJ?"),
             QMessageBox::Yes | QMessageBox::No, QMessageBox::No);
         if (btn == QMessageBox::No) {
             return false;
@@ -1572,7 +1572,7 @@ bool MixxxMainWindow::confirmExit() {
     } else if (playingSampler) {
         QMessageBox::StandardButton btn = QMessageBox::question(this,
             tr("Confirm Exit"),
-            tr("A sampler is currently playing. Exit Mixxx?"),
+            tr("A sampler is currently playing. Exit LifeTech DJ?"),
             QMessageBox::Yes | QMessageBox::No, QMessageBox::No);
         if (btn == QMessageBox::No) {
             return false;
@@ -1582,7 +1582,7 @@ bool MixxxMainWindow::confirmExit() {
         QMessageBox::StandardButton btn = QMessageBox::question(
             this, tr("Confirm Exit"),
             tr("The preferences window is still open.") + "<br>" +
-            tr("Discard any changes and exit Mixxx?"),
+            tr("Discard any changes and exit LifeTech DJ?"),
             QMessageBox::Yes | QMessageBox::No, QMessageBox::No);
         if (btn == QMessageBox::No) {
             return false;

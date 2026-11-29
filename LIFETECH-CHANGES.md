@@ -14,6 +14,7 @@ The full history of each change is in the git log. What was changed and why is d
 - LifeTech sign-in: avatar name and LifeTech panel password; the DJ's LifeTech streams become broadcast connections.
 - ON AIR asks which stream(s) to go live on; Preferences → LifeTech (account, streams, refresh, sign out).
 - LifeTech name, icons, logos and installer artwork in place of the Mixxx ones; Help → Community Support goes to LifeTech.
+- Messages that name the program say "LifeTech DJ" (2.5.6-lt2); mentions of the Mixxx manual, wiki, mapping engine and credits keep the Mixxx name.
 - Separate settings folder and Windows installer ID, so it installs alongside Mixxx without touching it.
 - Mixxx's GitHub workflows (which need the Mixxx team's accounts) replaced by one that builds the LifeTech installers.
 
@@ -43,9 +44,22 @@ The full history of each change is in the git log. What was changed and why is d
 - `res/skins/Shade/style/mixxx-icon-logo-symbolic.png`
 - `src/broadcast/broadcastmanager.cpp`
 - `src/broadcast/broadcastmanager.h`
+- `src/controllers/dlgcontrollerlearning.cpp`
+- `src/controllers/dlgprefcontroller.cpp`
+- `src/controllers/dlgprefcontrollers.cpp`
+- `src/controllers/dlgprefcontrollersdlg.ui`
+- `src/coreservices.cpp`
 - `src/database/mixxxdb.cpp`
 - `src/defs_urls.h`
 - `src/dialog/dlgabout.cpp`
+- `src/dialog/dlgaboutdlg.ui`
+- `src/effects/presets/effectchainpresetmanager.cpp`
+- `src/encoder/encoderfdkaac.cpp`
+- `src/engine/sidechain/shoutconnection.cpp`
+- `src/library/browse/browsetablemodel.cpp`
+- `src/library/dlgtrackmetadataexport.cpp`
+- `src/library/rekordbox/rekordboxfeature.cpp`
+- `src/library/scanner/libraryscannerdlg.cpp`
 - `src/mixxxmainwindow.cpp`
 - `src/mixxxmainwindow.h`
 - `src/musicbrainz/web/musicbrainzrecordingstask.cpp`
@@ -53,14 +67,27 @@ The full history of each change is in the git log. What was changed and why is d
 - `src/preferences/broadcastsettings.cpp`
 - `src/preferences/broadcastsettings.h`
 - `src/preferences/broadcastsettingsmodel.cpp`
+- `src/preferences/dialog/dlgprefbeatsdlg.ui`
 - `src/preferences/dialog/dlgprefbroadcast.cpp`
+- `src/preferences/dialog/dlgprefbroadcastdlg.ui`
 - `src/preferences/dialog/dlgpreferences.cpp`
 - `src/preferences/dialog/dlgpreferences.h`
 - `src/preferences/dialog/dlgprefinterface.cpp`
+- `src/preferences/dialog/dlgprefkeydlg.ui`
+- `src/preferences/dialog/dlgpreflibrary.cpp`
+- `src/preferences/dialog/dlgpreflibrarydlg.ui`
+- `src/preferences/dialog/dlgprefmodplugdlg.ui`
+- `src/preferences/dialog/dlgprefreplaygaindlg.ui`
+- `src/preferences/dialog/dlgprefsound.cpp`
+- `src/preferences/dialog/dlgprefsounddlg.ui`
+- `src/preferences/dialog/dlgprefwaveformdlg.ui`
+- `src/skin/legacy/tooltips.cpp`
 - `src/test/broadcastprofile_test.cpp`
+- `src/util/sandbox.cpp`
 - `src/util/versionstore.cpp`
 - `src/widget/wmainmenubar.cpp`
 - `src/widget/wmainmenubar.h`
+- `src/widget/wtrackmenu.cpp`
 
 ## Files added
 

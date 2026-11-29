@@ -1,3 +1,4 @@
+// Modified for LifeTech DJ by LifeTech, November 2026 (GPL-2.0-or-later). See LIFETECH-CHANGES.md.
 #include "engine/sidechain/shoutconnection.h"
 
 #include <QRegularExpression>
@@ -78,12 +79,12 @@ ShoutConnection::ShoutConnection(BroadcastProfilePtr profile,
 
     // shout_init() should've already been called by now
     if (!(m_pShout = shout_new())) {
-        errorDialog(tr("Mixxx encountered a problem"),
+        errorDialog(tr("LifeTech DJ encountered a problem"),
                 tr("Could not allocate shout_t"));
     }
 
     if (!(m_pShoutMetaData = shout_metadata_new())) {
-        errorDialog(tr("Mixxx encountered a problem"),
+        errorDialog(tr("LifeTech DJ encountered a problem"),
                 tr("Could not allocate shout_metadata_t"));
     }
 

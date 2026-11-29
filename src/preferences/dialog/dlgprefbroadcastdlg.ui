@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Modified for LifeTech DJ by LifeTech, November 2026 (GPL-2.0-or-later). See LIFETECH-CHANGES.md. -->
 <ui version="4.0">
  <class>DlgPrefBroadcastDlg</class>
  <widget class="QWidget" name="DlgPrefBroadcastDlg">
@@ -503,7 +504,7 @@
               </sizepolicy>
              </property>
              <property name="text">
-              <string>Mixxx Icecast Testing</string>
+              <string>LifeTech DJ Icecast Testing</string>
              </property>
             </widget>
            </item>
